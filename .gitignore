@@ -3,3 +3,4 @@
 
 # tmux plugins are managed by tpm (bootstrapped from tmux.conf)
 tmux/.config/tmux/plugins/
+nvim.log

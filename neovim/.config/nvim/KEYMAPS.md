@@ -18,7 +18,7 @@ Code modification commands use the `<leader>c` prefix:
 - `<leader>f` - Format buffer (Conform)
 
 ## LSP Utilities
-- `<leader>th` - Toggle Inlay Hints
+- `<leader>uh` - Toggle Inlay Hints
 - `K` - Hover Documentation (LSP)
 - `<leader>q` - Open Diagnostic Quickfix List
 
@@ -74,7 +74,6 @@ Code modification commands use the `<leader>c` prefix:
 - `<leader>A` - Alternate File in vertical split
 
 ## Toggles
-- `<leader>th` - Toggle Inlay Hints
 - `<leader>tb` - Toggle Git Blame Line
 - `<leader>tD` - Toggle Git Show Deleted
 - `<leader>us` - Toggle Spelling

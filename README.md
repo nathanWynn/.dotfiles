@@ -69,3 +69,32 @@ for checks when it is available.
 If navigation or completion is missing, first check that a server is attached
 to the current buffer. If formatting is missing, check `:ConformInfo`; Ruby
 and Rust also need their server attached because they format through LSP.
+
+## Treesitter
+
+Treesitter handles syntax highlighting separately from LSP. This config uses
+the `main` interface for Neovim 0.12, with highlighting started by Neovim's
+`vim.treesitter.start()`. Parsers and their matching queries live in Neovim's
+data directory under `site`; they take precedence over older parser caches.
+
+Install the build tools on macOS with `brew install tree-sitter-cli` and
+`xcode-select --install` if the Command Line Tools are missing. The configured
+Ruby, Go, Rust, and supporting parsers install automatically. Use
+`:TSInstall <language>` for additional languages, `:TSUpdate` to refresh
+parsers and queries together, and `:TSLog` to inspect installation failures.
+Ruby's automatic `end` insertion remains provided by Treesitter Endwise.
+
+When migrating from the older config, run `:Lazy restore nvim-treesitter`,
+restart Neovim, and let the configured parsers finish installing. Use
+`:TSUpdate` after that to refresh any additional installed parsers.
+
+## Status bars
+
+Lualine reads the Everforest palette, uses MiniIcons for file icons, and reuses
+Gitsigns for buffer diff counts. Only the mode badge has a filled background.
+Tmux uses the matching palette in `tmux/.config/tmux/colors.conf`.
+
+Tmux installs missing TPM plugins on startup and config reload. With the
+`Ctrl-s` prefix, press `r` to reload, `I` to install missing plugins manually,
+or `U` to update plugins. Battery and connectivity indicators refresh every
+five seconds.
